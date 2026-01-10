@@ -1,0 +1,7 @@
+{
+  "DAppsNFTModule": {
+    "admin": "0x9aE1B2887E50eDeb3500e9f0f45C22BE45d22Ada",
+    "pauser": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8",
+    "minter": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+  }
+}
