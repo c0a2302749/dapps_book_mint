@@ -1,0 +1,8 @@
+{
+  "mochaExplorer.files": "test/**/*.{ts,js}",
+  "mochaExplorer.require": [
+    "ts-node/register",
+    "hardhat/register"
+  ],
+  "mochaExplorer.timeout": 60000
+}
