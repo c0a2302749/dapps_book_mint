@@ -7,10 +7,14 @@ import hardhatMocha from "@nomicfoundation/hardhat-mocha";
 import hardhatEthersChaiMatchers from "@nomicfoundation/hardhat-ethers-chai-matchers";
 import hardhatNetworkHelpers from "@nomicfoundation/hardhat-network-helpers";
 import hardhatIgnition from "@nomicfoundation/hardhat-ignition";
+import hardhatVerify from "@nomicfoundation/hardhat-verify";
+
+
+// import hardhatKeystore from "@nomicfoundation/hardhat-keystore";
 
 import "dotenv/config";
 
-const { PRIVATE_KEY } = process.env;
+const { PRIVATE_KEY,ETHERSCAN_API_KEY } = process.env;
 
 if (!PRIVATE_KEY) {
   throw new Error("Please set your PRIVATE_KEY in a .env file");
@@ -24,6 +28,8 @@ export default defineConfig({
     hardhatEthersChaiMatchers,
     hardhatNetworkHelpers,
     hardhatIgnition,
+    hardhatVerify,  
+    // hardhatKeystore
   ],
   solidity: {
     profiles: {
@@ -56,11 +62,10 @@ export default defineConfig({
       url: configVariable("SEPOLIA_RPC_URL"),
       accounts: [configVariable("SEPOLIA_PRIVATE_KEY")],
     },
-    holesky: {
-      type: "http",
-      chainType: "op",
-      url: configVariable("HOLESKY_RPC_URL"),
-      accounts: [configVariable("HOLESKY_PRIVATE_KEY")],
+  },
+  verify: {
+    etherscan: {
+      apiKey: configVariable("ETHERSCAN_API_KEY"),
     },
   },
 });
